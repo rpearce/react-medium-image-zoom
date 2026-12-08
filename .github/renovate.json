@@ -51,6 +51,12 @@
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "dev-dependencies"
+    },
+    {
+      "description": "Don't pin digests in workflows. .github/workflows/actions.lock pins them, and gh actions-lock (which Renovate runs after each actions update) rewrites digest pins there back to version tags, so pinning would only churn. The composite action in .github/actions keeps its digest pins; the lockfile records those too.",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/**"],
+      "pinDigests": false
     }
   ]
 }
