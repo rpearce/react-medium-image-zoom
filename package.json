@@ -96,9 +96,9 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
-    "@storybook/addon-a11y": "^10.6.10",
-    "@storybook/addon-docs": "^10.6.10",
-    "@storybook/react-vite": "^10.6.10",
+    "@storybook/addon-a11y": "^11.0.0",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "all-contributors-cli": "^7.0.4",
@@ -109,7 +109,7 @@
     "oxlint-tsgolint": "^7.0.2009",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^10.6.10",
+    "storybook": "^11.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

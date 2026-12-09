@@ -13,5 +13,18 @@ const config: StorybookConfig = {
   typescript: {
     check: false,
   },
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Galleries',
+        '<img>',
+        '<svg>',
+        '<picture>',
+        '<figure>',
+        'Custom Controls',
+      ],
+    },
+  ],
 }
 export default config
