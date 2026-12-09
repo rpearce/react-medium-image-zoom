@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@all-contributors/cli':
+        specifier: ^7.1.0
+        version: 7.1.0(@types/node@26.6.11)
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
@@ -203,9 +206,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      all-contributors-cli:
-        specifier: ^7.0.4
-        version: 7.0.4(@types/node@26.6.11)
       concurrently:
         specifier: ^10.1.0
         version: 10.1.0
@@ -241,6 +241,11 @@ importers:
         version: 5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
 packages:
+
+  '@all-contributors/cli@7.1.0':
+    resolution: {integrity: sha512-Thgs3+J8DzM7QtsxUekytv35hbPiRe3DBNikTMRzjjpkQbGI31GeasJ/9glpNxrwROHLcH/5WZmwyrRlQGpKaA==}
+    engines: {node: '>=22.22.0'}
+    hasBin: true
 
   '@babel/runtime@7.29.16':
     resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
@@ -1507,12 +1512,6 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  all-contributors-cli@7.0.4:
-    resolution: {integrity: sha512-60tShb2IOQK6fRxvqTqZt1v6QfZ2FTegZR7r7EmnI/jTuBHU2ZoATwMu31MkM1jgsB8XcmcPczhAewrZkMom4A==}
-    engines: {node: '>=22.22.0'}
-    deprecated: This package has been renamed to @all-contributors/cli. Please replace your current usage with the new package to continue receiving updates.
-    hasBin: true
-
   ansi-regex@6.6.0:
     resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
     engines: {node: '>=12'}
@@ -2102,6 +2101,18 @@ packages:
     engines: {node: '>=18'}
 
 snapshots:
+
+  '@all-contributors/cli@7.1.0(@types/node@26.6.11)':
+    dependencies:
+      eta: 4.6.0
+      inquirer: 14.3.1(@types/node@26.6.11)
+      json-fixer: 1.6.15
+      yargs: 18.2.0
+      yoctocolors: 2.2.0
+    optionalDependencies:
+      prettier: 3.10.1
+    transitivePeerDependencies:
+      - '@types/node'
 
   '@babel/runtime@7.29.16': {}
 
@@ -2948,18 +2959,6 @@ snapshots:
   '@vitest/spy@5.1.2': {}
 
   acorn@8.19.0: {}
-
-  all-contributors-cli@7.0.4(@types/node@26.6.11):
-    dependencies:
-      eta: 4.6.0
-      inquirer: 14.3.1(@types/node@26.6.11)
-      json-fixer: 1.6.15
-      yargs: 18.2.0
-      yoctocolors: 2.2.0
-    optionalDependencies:
-      prettier: 3.10.1
-    transitivePeerDependencies:
-      - '@types/node'
 
   ansi-regex@6.6.0: {}
 
