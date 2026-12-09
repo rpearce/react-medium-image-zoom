@@ -102,7 +102,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "all-contributors-cli": "^7.0.4",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "happy-dom": "^21.0.4",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
