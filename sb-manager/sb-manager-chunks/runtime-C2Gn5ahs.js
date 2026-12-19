@@ -1,14 +1,13 @@
 import { n as __esmMin } from "./runtime-XrdeG17s.js";
-import { $ as Select, $t as useGlobalTypes, Cr as STORY_ARGS_UPDATED, Er as UPDATE_GLOBALS, Et as init_emotion, F as logger, Ft as addons, Jr as useRef, Kr as useMemo, Kt as internal_universalTestProviderStore, Nr as _storybook_global_react_default, Or as init_core_events, Ot as styled, P as init_client_logger, Pt as Tag$1, Rr as init__storybook_global_react, St as convert, Tr as STORY_INDEX_INVALIDATED, Ur as useEffect, Vr as useCallback, Vt as init_manager_api, Xr as useSyncExternalStore, Yr as useState, _r as PREVIEW_INITIALIZED, a as Addon_TypesEnum, bt as ThemeProvider, dr as AI_PROMPT_NUDGE, en as useGlobals, et as Separator, gt as init_components, kt as themes, l as init_types, lr as icons_exports, n as init_AddonVitestService_constants, q as Link, rn as useStorybookApi, sr as WandIcon, st as SyntaxHighlighter, t as SUPPORTED_FRAMEWORKS, ur as init_icons, wr as STORY_FINISHED } from "./runtime-BdYGaLdD.js";
+import { $ as Select, $t as useGlobalTypes, Cr as STORY_ARGS_UPDATED, Er as UPDATE_GLOBALS, Et as init_emotion, F as logger, Ft as addons, Jr as useRef, Kr as useMemo, Kt as internal_universalTestProviderStore, Nr as _storybook_global_react_default, Or as init_core_events, Ot as styled, P as init_client_logger, Pt as Tag$1, Rr as init__storybook_global_react, St as convert, Tr as STORY_INDEX_INVALIDATED, Ur as useEffect, Vr as useCallback, Vt as init_manager_api, Xr as useSyncExternalStore, Yr as useState, _r as PREVIEW_INITIALIZED, a as Addon_TypesEnum, bt as ThemeProvider, dr as AI_PROMPT_NUDGE, en as useGlobals, et as Separator, gt as init_components, kt as themes, l as init_types, lr as icons_exports, n as init_AddonVitestService_constants, q as Link, rn as useStorybookApi, sr as WandIcon, st as SyntaxHighlighter, t as SUPPORTED_FRAMEWORKS, tn as useParameter, ur as init_icons, wr as STORY_FINISHED } from "./runtime-BdYGaLdD.js";
 import { _ as isEqual, h as init_predicate } from "./runtime-BlZXKO33.js";
 import { c as dedent, l as init_esm } from "./runtime-C7zpceWe.js";
 import { u as init_import } from "./runtime-Dhwnf8m5.js";
-import { i as init_TourGuide, r as TourGuide } from "./runtime-CmBc8FcO.js";
-import { l as StatusTypeIdMismatchError$2, u as init_manager_errors } from "./runtime-B7ExEE_Z.js";
-import { a as LocationMonitor, o as init_useLocation } from "./runtime-CI728sn0.js";
+import { i as init_TourGuide, r as TourGuide } from "./runtime-vD34aC-F.js";
+import { l as StatusTypeIdMismatchError$2, u as init_manager_errors } from "./runtime-DYfDLpyB.js";
+import { a as LocationMonitor, o as init_useLocation } from "./runtime-DwocPvBG.js";
 import { In as $a46cf152bb926da5$export$a9b970dcc4ae71a9, Ln as $a46cf152bb926da5$export$d10ae4f68404609a } from "./runtime-DY86AMLC.js";
-import { a as init_constants$1 } from "./runtime-D5K3X4vW.js";
-import { a as ADDON_ONBOARDING_CHANNEL, c as init_constants$2, i as ADDON_ID, n as STORYBOOK_ADDON_TEST_CHANNEL, o as init_constants$3, r as init_constants$4 } from "./runtime-DKIfMJD7.js";
+import { a as ADDON_ONBOARDING_CHANNEL, c as init_constants$2, i as ADDON_ID$1, n as STORYBOOK_ADDON_TEST_CHANNEL, o as init_constants$3, r as init_constants$4 } from "./runtime-DKIfMJD7.js";
 import { a as init_shared } from "./runtime-BNXwvEa9.js";
 //#region src/toolbar/utils/normalize-toolbar-arg-type.ts
 var normalizeArgType, normalizeToolbarArgTypes;
@@ -328,14 +327,14 @@ var init_get_selected = __esmMin((() => {
 //#endregion
 //#region src/toolbar/constants.ts
 var TOOLBAR_ID;
-var init_constants = __esmMin((() => {
+var init_constants$1 = __esmMin((() => {
 	TOOLBAR_ID = "toolbar";
 }));
 //#endregion
 //#region src/toolbar/utils/register-shortcuts.ts
 var registerShortcuts;
 var init_register_shortcuts = __esmMin((() => {
-	init_constants();
+	init_constants$1();
 	registerShortcuts = async (api, id, shortcuts) => {
 		if (shortcuts.next) await api.setAddonShortcut(TOOLBAR_ID, {
 			label: shortcuts.next.label,
@@ -550,9 +549,16 @@ var init_events = __esmMin((() => {
 var init_review = __esmMin((() => {
 	init_events();
 	init_routes();
+})), ADDON_ID, PARAM_KEY, RESPONSIVE_VIEWPORT_VALUE;
+var init_constants = __esmMin((() => {
+	ADDON_ID = "storybook/viewport";
+	PARAM_KEY = "viewport";
+	`${ADDON_ID}`;
+	`${ADDON_ID}`;
+	RESPONSIVE_VIEWPORT_VALUE = "100pct-100pct";
 })), IFRAME_RESIZE_REQUEST_CONTEXT, isPositiveFinite, parseViewport, parseIframeResizeMessage, hasFixedViewportDimensions, iframeResizeViewportsEqual, iframeResizeDimensionsEqual;
 var init_iframe_resize = __esmMin((() => {
-	init_constants$1();
+	init_constants();
 	IFRAME_RESIZE_REQUEST_CONTEXT = "iframe.resize.request";
 	isPositiveFinite = (value) => typeof value === "number" && Number.isFinite(value) && value > 0;
 	parseViewport = (value) => {
@@ -599,6 +605,276 @@ var init_iframe_resize = __esmMin((() => {
 		if (!left) return false;
 		if (left.width !== right.width || left.height !== right.height) return false;
 		return iframeResizeViewportsEqual(left.viewport, right.viewport);
+	};
+}));
+//#endregion
+//#region src/viewport/defaults.ts
+var MINIMAL_VIEWPORTS;
+var init_defaults = __esmMin((() => {
+	MINIMAL_VIEWPORTS = {
+		mobile1: {
+			name: "Small mobile",
+			styles: {
+				height: "568px",
+				width: "320px"
+			},
+			type: "mobile"
+		},
+		mobile2: {
+			name: "Large mobile",
+			styles: {
+				height: "896px",
+				width: "414px"
+			},
+			type: "mobile"
+		},
+		tablet: {
+			name: "Tablet",
+			styles: {
+				height: "1112px",
+				width: "834px"
+			},
+			type: "tablet"
+		},
+		desktop: {
+			name: "Desktop",
+			styles: {
+				height: "1024px",
+				width: "1280px"
+			},
+			type: "desktop"
+		}
+	};
+})), URL_VALUE_PATTERN, normalizeGlobal$1, resolveViewport;
+var init_resolveViewport = __esmMin((() => {
+	init_constants();
+	URL_VALUE_PATTERN = /^([0-9]{1,4})([a-z]{0,4})-([0-9]{1,4})([a-z]{0,4})$/;
+	normalizeGlobal$1 = (value, defaultIsRotated) => typeof value === "string" ? {
+		value,
+		isRotated: defaultIsRotated
+	} : {
+		value: value?.value,
+		isRotated: value?.isRotated ?? defaultIsRotated
+	};
+	resolveViewport = ({ globals, storyGlobals, userGlobals, options, lastSelectedOption, disable = false, viewMode }) => {
+		if (viewMode !== "story") return {
+			name: "Responsive",
+			type: "desktop",
+			width: "100%",
+			height: "100%",
+			value: RESPONSIVE_VIEWPORT_VALUE,
+			option: void 0,
+			isCustom: false,
+			isDefault: true,
+			isLocked: true,
+			isRotated: false
+		};
+		const global = normalizeGlobal$1(globals?.[PARAM_KEY]);
+		const userGlobal = normalizeGlobal$1(userGlobals?.[PARAM_KEY]);
+		const storyGlobal = normalizeGlobal$1(storyGlobals?.[PARAM_KEY]);
+		const storyHasViewport = PARAM_KEY in storyGlobals;
+		const primaryGlobal = storyHasViewport ? storyGlobal : userGlobal;
+		const secondaryGlobal = storyHasViewport ? userGlobal : storyGlobal;
+		const value = primaryGlobal?.value ?? secondaryGlobal?.value ?? global?.value;
+		const isRotated = primaryGlobal?.isRotated ?? secondaryGlobal?.isRotated ?? global?.isRotated ?? false;
+		const keys = Object.keys(options);
+		const isLocked = disable || "viewport" in storyGlobals || !keys.length;
+		const [match, vx, ux, vy, uy] = value?.match(URL_VALUE_PATTERN) || [];
+		if (match) {
+			const x = ux && ux !== "px" ? vx : Math.max(Number(vx), 40);
+			const y = uy && uy !== "px" ? vy : Math.max(Number(vy), 40);
+			const width = `${x}${ux === "pct" ? "%" : ux || "px"}`;
+			const height = `${y}${uy === "pct" ? "%" : uy || "px"}`;
+			const selection = lastSelectedOption ? options[lastSelectedOption] : void 0;
+			return {
+				name: selection?.name ?? "Custom",
+				type: selection?.type ?? "other",
+				width: isRotated ? height : width,
+				height: isRotated ? width : height,
+				value: match,
+				option: void 0,
+				isCustom: true,
+				isDefault: false,
+				isLocked,
+				isRotated
+			};
+		}
+		if (value && keys.length) {
+			const { name, styles, type = "other" } = options[value] ?? options[keys[0]];
+			return {
+				name,
+				type,
+				width: isRotated ? styles.height : styles.width,
+				height: isRotated ? styles.width : styles.height,
+				value,
+				option: value,
+				isCustom: false,
+				isDefault: false,
+				isLocked,
+				isRotated
+			};
+		}
+		return {
+			name: "Responsive",
+			type: "desktop",
+			width: "100%",
+			height: "100%",
+			value: RESPONSIVE_VIEWPORT_VALUE,
+			option: void 0,
+			isCustom: false,
+			isDefault: true,
+			isLocked,
+			isRotated: false
+		};
+	};
+}));
+//#endregion
+//#region src/viewport/useViewport.ts
+var cycle, normalizeGlobal, useViewport;
+var init_useViewport = __esmMin((() => {
+	init__storybook_global_react();
+	init_manager_api();
+	init_constants();
+	init_defaults();
+	init_resolveViewport();
+	cycle = (viewports, current, direction = 1) => {
+		const keys = Object.keys(viewports);
+		const nextIndex = (current ? keys.indexOf(current) : -1) + direction;
+		return nextIndex < 0 ? keys[keys.length - 1] : nextIndex >= keys.length ? keys[0] : keys[nextIndex];
+	};
+	normalizeGlobal = (value, defaultIsRotated) => typeof value === "string" ? {
+		value,
+		isRotated: defaultIsRotated
+	} : {
+		value: value?.value,
+		isRotated: value?.isRotated ?? defaultIsRotated
+	};
+	useViewport = () => {
+		const api = useStorybookApi();
+		const { viewMode } = api.getUrlState();
+		const lastSelectedOption = useRef();
+		const parameter = useParameter(PARAM_KEY);
+		const [globals, updateGlobals, storyGlobals, userGlobals] = useGlobals();
+		const { options = MINIMAL_VIEWPORTS, disable = false } = parameter || {};
+		const { name, type, width, height, value, option, isCustom, isDefault, isLocked, isRotated } = resolveViewport({
+			globals,
+			storyGlobals,
+			userGlobals,
+			options,
+			lastSelectedOption: lastSelectedOption.current,
+			disable,
+			viewMode
+		});
+		const update = useCallback((input) => updateGlobals({ [PARAM_KEY]: normalizeGlobal(input, false) }), [updateGlobals]);
+		const resize = useCallback((width, height) => {
+			const w = width.replace(/px$/, "").replace(/%$/, "pct");
+			const h = height.replace(/px$/, "").replace(/%$/, "pct");
+			const value = isRotated ? `${h}-${w}` : `${w}-${h}`;
+			update({
+				value,
+				isRotated
+			});
+		}, [update, isRotated]);
+		useEffect(() => {
+			if (!parameter) return;
+			if (option) if (Object.hasOwn(options, option)) lastSelectedOption.current = option;
+			else {
+				lastSelectedOption.current = void 0;
+				if (!("viewport" in storyGlobals)) update({
+					value: void 0,
+					isRotated: false
+				});
+			}
+		}, [
+			parameter,
+			storyGlobals,
+			options,
+			option,
+			update
+		]);
+		useEffect(() => {
+			api.setAddonShortcut(ADDON_ID, {
+				label: "Next viewport",
+				defaultShortcut: ["alt", "V"],
+				actionName: "next",
+				action: () => update({
+					value: cycle(options, lastSelectedOption.current),
+					isRotated
+				})
+			});
+			api.setAddonShortcut(ADDON_ID, {
+				label: "Previous viewport",
+				defaultShortcut: [
+					"alt",
+					"shift",
+					"V"
+				],
+				actionName: "previous",
+				action: () => update({
+					value: cycle(options, lastSelectedOption.current, -1),
+					isRotated
+				})
+			});
+			api.setAddonShortcut(ADDON_ID, {
+				label: "Reset viewport",
+				defaultShortcut: [
+					"alt",
+					"control",
+					"V"
+				],
+				actionName: "reset",
+				action: () => update({
+					value: void 0,
+					isRotated: false
+				})
+			});
+		}, [
+			api,
+			update,
+			options,
+			isRotated
+		]);
+		return useMemo(() => ({
+			name,
+			type,
+			width,
+			height,
+			value,
+			option,
+			isCustom,
+			isDefault,
+			isLocked,
+			isRotated,
+			options,
+			lastSelectedOption: lastSelectedOption.current,
+			resize,
+			reset: () => update({
+				value: void 0,
+				isRotated: false
+			}),
+			rotate: () => update({
+				value,
+				isRotated: !isRotated
+			}),
+			select: (value) => update({
+				value,
+				isRotated
+			})
+		}), [
+			name,
+			type,
+			width,
+			height,
+			value,
+			option,
+			isCustom,
+			isDefault,
+			isRotated,
+			isLocked,
+			options,
+			resize,
+			update
+		]);
 	};
 }));
 //#endregion
@@ -927,7 +1203,7 @@ var init_checklistData = __esmMin((() => {
 				{
 					id: "onboardingSurvey",
 					label: "Complete the onboarding survey",
-					available: () => addons.experimental_getRegisteredAddons().includes(ADDON_ID),
+					available: () => addons.experimental_getRegisteredAddons().includes(ADDON_ID$1),
 					afterCompletion: "immutable",
 					criteria: "Onboarding survey is completed",
 					subscribe: ({ api, accept }) => api.on(ADDON_ONBOARDING_CHANNEL, ({ type }) => type === "survey" && accept()),
@@ -2015,4 +2291,4 @@ var init_use_universal_store_manager = __esmMin((() => {
 	};
 }));
 //#endregion
-export { init_events as A, init_ToolbarManager as B, hasFixedViewportDimensions as C, init_review as D, parseIframeResizeMessage as E, REVIEW_COLLECTION_QUERY_PARAM as F, init_constants as H, init_routes as I, isReviewCollectionStoryRoute as L, isReduceMotionEnabled as M, init_useCopyButton as N, REVIEW_EVENTS as O, useCopyButton as P, isReviewSummaryPath as R, IFRAME_RESIZE_REQUEST_CONTEXT as S, init_iframe_resize as T, TOOLBAR_ID as V, init_status_store as _, getActiveFilterCount as a, StorybookError as b, USER_TAG_FILTER as c, init_checklistData as d, getAiSetupPrompt as f, createStatusStore as g, countStatusesByValue as h, init_universal_store as i, init_is_reduced_motion_enabled as j, REVIEW_NAMESPACE as k, init_tags as l, UNIVERSAL_STATUS_STORE_OPTIONS as m, useUniversalStore as n, init_story_index_filters as o, init_ai_prompts as p, UniversalStore as r, BUILT_IN_FILTERS as s, init_use_universal_store_manager as t, checklistData as u, statusValueDescription as v, iframeResizeDimensionsEqual as w, init_storybook_error as x, statusValueShortName as y, ToolbarManager as z };
+export { init_review as A, isReviewCollectionStoryRoute as B, useViewport as C, iframeResizeDimensionsEqual as D, hasFixedViewportDimensions as E, isReduceMotionEnabled as F, init_constants$1 as G, ToolbarManager as H, init_useCopyButton as I, useCopyButton as L, REVIEW_NAMESPACE as M, init_events as N, init_iframe_resize as O, init_is_reduced_motion_enabled as P, REVIEW_COLLECTION_QUERY_PARAM as R, init_useViewport as S, IFRAME_RESIZE_REQUEST_CONTEXT as T, init_ToolbarManager as U, isReviewSummaryPath as V, TOOLBAR_ID as W, init_status_store as _, getActiveFilterCount as a, StorybookError as b, USER_TAG_FILTER as c, init_checklistData as d, getAiSetupPrompt as f, createStatusStore as g, countStatusesByValue as h, init_universal_store as i, REVIEW_EVENTS as j, parseIframeResizeMessage as k, init_tags as l, UNIVERSAL_STATUS_STORE_OPTIONS as m, useUniversalStore as n, init_story_index_filters as o, init_ai_prompts as p, UniversalStore as r, BUILT_IN_FILTERS as s, init_use_universal_store_manager as t, checklistData as u, statusValueDescription as v, init_resolveViewport as w, init_storybook_error as x, statusValueShortName as y, init_routes as z };

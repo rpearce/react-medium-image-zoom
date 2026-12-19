@@ -1,6 +1,6 @@
 import { a as __toESM, n as __esmMin, r as __exportAll } from "./globals-runtime-XrdeG17s.js";
 import { ht as init_esm, mt as dedent } from "./globals-runtime-DoxwHGei.js";
-import { $ as logger, Q as init_client_logger, X as init_core_events, c as init_channel_slot, et as once, h as NAVIGATE_URL, o as init_channels, s as getChannel, tt as Channel } from "./globals-runtime-DAmxFGq3.js";
+import { $ as logger, Q as init_client_logger, X as init_core_events, c as init_channel_slot, et as once, h as NAVIGATE_URL, o as init_channels, s as getChannel, tt as Channel } from "./globals-runtime-DhbsPx66.js";
 import { $ as MemoryRouter$1, Q as init_dist, X as BrowserRouter, Z as Link$1, ct as require_react, et as Router, nt as useLocation, rt as useNavigate$1 } from "./globals-runtime--1lRd7R7.js";
 import { v as $a46cf152bb926da5$export$a9b970dcc4ae71a9, y as $a46cf152bb926da5$export$d10ae4f68404609a } from "./globals-runtime-CRzd3z6S.js";
 import { B as j, Dt as init_emotion_cache_browser_esm, Et as createCache, F as g, H as o, I as init_deepsignal_core_module, L as l, R as g$1, St as ThemeProvider, Tt as withTheme, U as y, V as n, _t as css, bt as keyframes, c as init_import, dt as init_emotion_styled_browser_esm, ft as styled, gt as Global, ht as ClassNames, mt as isPropValid, nt as init_mjs, pt as init_emotion_is_prop_valid_esm, rt as deletedDiff, vt as init_emotion_react_browser_esm, wt as useTheme, xt as CacheProvider, yt as jsx, z as init_signals_core_module } from "./globals-runtime-CWueO1ab.js";
@@ -3781,7 +3781,7 @@ function connectCommandTransport(context) {
 		const entry = pending.get(callId);
 		if (!entry) return;
 		pending.delete(callId);
-		clearTimeout(entry.noAckTimer);
+		entry.cancelNoAckWindow();
 		apply(entry);
 	};
 	const onInvoke = (payload) => {
@@ -3833,7 +3833,7 @@ function connectCommandTransport(context) {
 		if (!ack.success || ack.output.serviceId !== serviceId) return;
 		const entry = pending.get(ack.output.callId);
 		if (!entry) return;
-		clearTimeout(entry.noAckTimer);
+		entry.cancelNoAckWindow();
 	};
 	const onUnhandled = (payload) => {
 		const report = safeParse(commandUnhandledSchema, payload);
@@ -3851,18 +3851,15 @@ function connectCommandTransport(context) {
 	const requestRemote = (commandName, input) => {
 		const callId = generateCallId();
 		return new Promise((resolve, reject) => {
-			const noAckTimer = setTimeout(() => {
-				settle(callId, (entry) => entry.reject(new OpenServiceRemoteCommandUnhandledError({
-					serviceId,
-					commandName: entry.commandName,
-					delegated
-				})));
-			}, 300);
 			pending.set(callId, {
 				commandName,
 				resolve,
 				reject,
-				noAckTimer
+				cancelNoAckWindow: startNoAckWindow(() => settle(callId, (entry) => entry.reject(new OpenServiceRemoteCommandUnhandledError({
+					serviceId,
+					commandName: entry.commandName,
+					delegated
+				}))))
 			});
 			channel.emit(SERVICE_COMMAND_INVOKE, {
 				serviceId,
@@ -3884,7 +3881,7 @@ function connectCommandTransport(context) {
 			channel.off(SERVICE_COMMAND_ACK, onAck);
 			channel.off(SERVICE_COMMAND_UNHANDLED, onUnhandled);
 			for (const [, entry] of pending) {
-				clearTimeout(entry.noAckTimer);
+				entry.cancelNoAckWindow();
 				entry.reject(new OpenServiceRemoteCommandDisconnectedError({ serviceId }));
 			}
 			pending.clear();
@@ -3962,7 +3959,29 @@ function connectServiceToChannel(context) {
 		}
 	};
 }
-var SYNC_REQUEST_SILENCE_MS;
+/** Runs the no-ack window in chained ticks and returns a function that cancels it. */
+function startNoAckWindow(onExpire) {
+	let timer;
+	let graceTickUsed = false;
+	const armTick = (ticksLeft) => {
+		const dueAt = Date.now() + REMOTE_COMMAND_ACK_TICK_MS;
+		timer = setTimeout(() => {
+			if (ticksLeft > 1) {
+				armTick(ticksLeft - 1);
+				return;
+			}
+			if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_LATE_MS) {
+				graceTickUsed = true;
+				armTick(1);
+				return;
+			}
+			onExpire();
+		}, REMOTE_COMMAND_ACK_TICK_MS);
+	};
+	armTick(REMOTE_COMMAND_ACK_TICKS);
+	return () => clearTimeout(timer);
+}
+var REMOTE_COMMAND_ACK_TICK_MS, REMOTE_COMMAND_ACK_TICKS, REMOTE_COMMAND_ACK_LATE_MS, SYNC_REQUEST_SILENCE_MS;
 var init_service_transport = __esmMin((() => {
 	init_dist$2();
 	init_client_logger();
@@ -3970,6 +3989,10 @@ var init_service_transport = __esmMin((() => {
 	init_service_channel();
 	init_service_error_serialization();
 	init_service_sync();
+	REMOTE_COMMAND_ACK_TICK_MS = 50;
+	REMOTE_COMMAND_ACK_TICKS = 6;
+	REMOTE_COMMAND_ACK_LATE_MS = 10;
+	REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
 	SYNC_REQUEST_SILENCE_MS = 1e3;
 }));
 //#endregion

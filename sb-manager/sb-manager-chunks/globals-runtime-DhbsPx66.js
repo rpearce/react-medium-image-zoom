@@ -1,6 +1,6 @@
 import { a as __toESM, n as __esmMin, r as __exportAll } from "./globals-runtime-XrdeG17s.js";
 import { _ as init_bundle_esm, ct as init_tiny_invariant, dt as isJSON, ft as parse, ht as init_esm, lt as invariant, mt as dedent, pt as stringify, ut as init_dist, v as useResizeObserver } from "./globals-runtime-DoxwHGei.js";
-import { $ as color, D as init_is_reduced_motion_enabled, K as ignoreSsrWarning, O as isReduceMotionEnabled, Q as lightenColor, ct as init_universal_store, it as matchesHostname, n as useCopyButton, nt as LOOPBACK_HOSTNAMES, q as init_emotion, rt as init_local_hosts, st as UniversalStore, t as init_useCopyButton, tt as typography } from "./globals-runtime-CynLx-ru.js";
+import { $ as color, D as init_is_reduced_motion_enabled, K as ignoreSsrWarning, O as isReduceMotionEnabled, Q as lightenColor, ct as init_universal_store, it as matchesHostname, n as useCopyButton, nt as LOOPBACK_HOSTNAMES, q as init_emotion, rt as init_local_hosts, st as UniversalStore, t as init_useCopyButton, tt as typography } from "./globals-runtime-ChBIqY90.js";
 import { A as init_Item, B as useTransitionState, C as bash_default, D as init_useTabListState, E as init_create_element, G as $f11fb0bcf1b2687a$export$61c6a8c84e605fb6, I as index, L as init_react_textarea_autosize_browser_esm, O as $caeb030f09a278a1$export$4ba071daf4e486, R as init_esm$1, S as init_css, T as createElement$1, V as init_useOverlayTriggerState$1, _ as init_js_extras, a as init_typescript, b as init_graphql, c as tsx_default, ct as require_react, d as init_markdown, f as markdown_default, g as json_default, h as init_json, i as yaml_default, j as $05678f3aee5e7d1a$export$6d08773d2e66f8f2, l as init_markup, m as jsx_default, n as init_prism_light, o as typescript_default, p as init_jsx, r as init_yaml, s as init_tsx, t as SyntaxHighlighter$2, u as markup_default, v as js_extras_default, w as init_bash, x as css_default, y as graphql_default } from "./globals-runtime--1lRd7R7.js";
 import { a as $1b6fa05bad3d7740$export$fdf4756d5b8ef90a, r as $7d951241dadd72e4$export$fae0121b5afe572d, rt as $bbaa08b3cd72f041$export$9d1611c77c2fe928, s as $afa781ff67c1cd08$export$fa142eb1681c520, st as $390e54f620492c70$export$f680877a34711e37, t as $83428e53deb13caf$export$773e389e644c5874, tt as $03e8ab2d84d7657a$export$4338b53315abf666 } from "./globals-runtime-7bKk93TU.js";
 import { A as $5698867baeb53f4e$export$dbc0f175b25fb0fb, I as $58196c8d6a1f38fc$export$1c3ebcada18427bf, M as $77844860df94ba23$export$ea8f71083e90600f, P as $e260d131964da0f9$export$872b660ac5a1ff98, Q as $b3526bc71400be8d$export$d39e1813b3bdd0e1, R as $d7a937236970dc7f$export$c6fdb837b070b4ff, X as $72abaeab4d80592f$export$78efe591171d7d45, rt as $d1116acdf220c2da$export$35a3bebf7ef2d934, st as $535772f9d2c1f38d$export$20e40289641fbbb6, x as $15e7830bf6471d45$export$27c701ed9e449e99 } from "./globals-runtime-CRzd3z6S.js";
@@ -657,7 +657,8 @@ var init_websocket = __esmMin((() => {
 					type: CHANNEL_WS_DISCONNECT,
 					args: [{
 						reason: ev.reason,
-						code: ev.code
+						code: ev.code,
+						wasOpen: this.isReady
 					}],
 					from: page || "preview"
 				});

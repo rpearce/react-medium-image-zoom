@@ -1,10 +1,10 @@
-import { a as __toESM, n as __esmMin } from "./_manager-chunks/runtime-XrdeG17s.js";
-import { Ar as init_channels, At as useTheme, B as Button, D as Route, Dt as keyframes, En as DocumentIcon, Et as init_emotion, Fn as GithubIcon, Ft as addons, H as Collapsible, It as eventToShortcut, J as Loader, K as Form, Kr as useMemo, Ln as HeartIcon, Mn as EyeIcon, Mr as Fragment, Mt as Consumer, Nn as FailedIcon, Nr as _storybook_global_react_default, O as init_router, Or as init_core_events, Ot as styled, Q as ScrollArea, Qn as StatusWarnIcon, R as ActionList, Rr as init__storybook_global_react, Ur as useEffect, Vn as LockIcon, Vr as useCallback, Vt as init_manager_api, Xn as StatusFailIcon, Xt as shortcutToHumanString, Yr as useState, Yt as shortcutMatchesShortcut, Zn as StatusPassIcon, Zt as types, a as Addon_TypesEnum, an as AlertIcon$1, ar as UndoIcon, bn as CloseIcon, c as REVIEW_STATUS_TYPE_ID, dr as AI_PROMPT_NUDGE, fn as CheckIcon, fr as CHANNEL_CREATED, ft as Tooltip, gt as init_components, in as useStorybookState, jn as EyeCloseIcon, jr as Component, kr as createBrowserChannel, l as init_types, mn as ChevronSmallDownIcon, mt as TooltipProvider, o as CHANGE_DETECTION_STATUS_TYPE_ID, ot as StorybookLogo, pr as CHANNEL_WS_DISCONNECT, q as Link, rn as useStorybookApi, s as NON_AGGREGATED_STATUS_TYPE_IDS, tr as SyncIcon, ur as init_icons, ut as TabsView, w as Location, xt as color } from "./_manager-chunks/runtime-BdYGaLdD.js";
-import { B as init_ToolbarManager, H as init_constants, N as init_useCopyButton, P as useCopyButton, V as TOOLBAR_ID, f as getAiSetupPrompt, p as init_ai_prompts, z as ToolbarManager } from "./_manager-chunks/runtime-DP3lBIW1.js";
-import { o as curriedTransparentize$1, r as require_memoizerific, s as init_polished_esm } from "./_manager-chunks/runtime-xMc0wLdH.js";
-import { _ as init_menu, n as init_Focus, t as Focus, v as menuTool } from "./_manager-chunks/runtime-CmBc8FcO.js";
-import { n as renderStorybookUI, o as init_useLocation, s as useLocationHash, t as init_manager } from "./_manager-chunks/runtime-CI728sn0.js";
-import { a as init_IconSymbols, c as UpgradeBlock, i as UseSymbol, l as init_UpgradeBlock, o as init_useChecklist, r as init_Sidebar, s as useChecklist } from "./_manager-chunks/runtime-DlE6pXNo.js";
+import { a as __toESM, n as __esmMin } from "./sb-manager-chunks/runtime-XrdeG17s.js";
+import { Ar as init_channels, At as useTheme, B as Button, D as Route, Dt as keyframes, En as DocumentIcon, Et as init_emotion, Fn as GithubIcon, Ft as addons, H as Collapsible, It as eventToShortcut, J as Loader, K as Form, Kr as useMemo, Ln as HeartIcon, Mn as EyeIcon, Mr as Fragment, Mt as Consumer, Nn as FailedIcon, Nr as _storybook_global_react_default, O as init_router, Or as init_core_events, Ot as styled, Q as ScrollArea, Qn as StatusWarnIcon, R as ActionList, Rr as init__storybook_global_react, Ur as useEffect, Vn as LockIcon, Vr as useCallback, Vt as init_manager_api, Xn as StatusFailIcon, Xt as shortcutToHumanString, Yr as useState, Yt as shortcutMatchesShortcut, Zn as StatusPassIcon, Zt as types, a as Addon_TypesEnum, an as AlertIcon$1, ar as UndoIcon, bn as CloseIcon, c as REVIEW_STATUS_TYPE_ID, dr as AI_PROMPT_NUDGE, fn as CheckIcon, fr as CHANNEL_CREATED, ft as Tooltip, gt as init_components, in as useStorybookState, jn as EyeCloseIcon, jr as Component, kr as createBrowserChannel, l as init_types, mn as ChevronSmallDownIcon, mt as TooltipProvider, o as CHANGE_DETECTION_STATUS_TYPE_ID, ot as StorybookLogo, pr as CHANNEL_WS_DISCONNECT, q as Link, rn as useStorybookApi, s as NON_AGGREGATED_STATUS_TYPE_IDS, tr as SyncIcon, ur as init_icons, ut as TabsView, w as Location, xt as color } from "./sb-manager-chunks/runtime-BdYGaLdD.js";
+import { G as init_constants, H as ToolbarManager, I as init_useCopyButton, L as useCopyButton, U as init_ToolbarManager, W as TOOLBAR_ID, f as getAiSetupPrompt, p as init_ai_prompts } from "./sb-manager-chunks/runtime-C2Gn5ahs.js";
+import { o as curriedTransparentize$1, r as require_memoizerific, s as init_polished_esm } from "./sb-manager-chunks/runtime-xMc0wLdH.js";
+import { _ as init_menu, n as init_Focus, t as Focus, v as menuTool } from "./sb-manager-chunks/runtime-vD34aC-F.js";
+import { n as renderStorybookUI, o as init_useLocation, s as useLocationHash, t as init_manager } from "./sb-manager-chunks/runtime-DwocPvBG.js";
+import { a as init_IconSymbols, c as UpgradeBlock, i as UseSymbol, l as init_UpgradeBlock, o as init_useChecklist, r as init_Sidebar, s as useChecklist } from "./sb-manager-chunks/runtime-D-6v06Ey.js";
 //#region src/manager/manager-stores.ts
 var init_manager_stores = __esmMin((() => {
 	init_manager_api();
@@ -1413,6 +1413,37 @@ var init_settings = __esmMin((() => {
 	};
 }));
 //#endregion
+//#region src/manager/ws-reconnect.ts
+/**
+* Polls the Storybook dev server after a WebSocket disconnect and invokes `onReconnect` once the
+* server responds again, so the manager tab reloads with a fresh WebSocket token and clean
+* open-service state instead of keeping stale pre-restart sync state.
+*
+* It polls every second, like Vite's client does for the preview, so the manager and the preview
+* reload at about the same moment.
+*/
+function watchForServerRestart({ url, onReconnect, fetchFn = fetch, intervalMs = 1e3, probeTimeoutMs = 3e3 }) {
+	const probe = async () => {
+		const controller = new AbortController();
+		const abortTimer = setTimeout(() => controller.abort(), probeTimeoutMs);
+		try {
+			if ((await fetchFn(url, {
+				method: "HEAD",
+				cache: "no-store",
+				signal: controller.signal
+			})).ok) {
+				onReconnect();
+				return;
+			}
+		} catch {} finally {
+			clearTimeout(abortTimer);
+		}
+		setTimeout(probe, intervalMs);
+	};
+	setTimeout(probe, intervalMs);
+}
+var init_ws_reconnect = __esmMin((() => {}));
+//#endregion
 //#region src/manager/runtime.tsx
 var WS_DISCONNECTED_NOTIFICATION_ID, channel, ReactProvider, rootEl;
 //#endregion
@@ -1427,6 +1458,7 @@ __esmMin((() => {
 	init_constants();
 	init_manager();
 	init_provider();
+	init_ws_reconnect();
 	WS_DISCONNECTED_NOTIFICATION_ID = "CORE/WS_DISCONNECTED";
 	addons.register(TOOLBAR_ID, () => addons.add(TOOLBAR_ID, {
 		title: TOOLBAR_ID,
@@ -1441,7 +1473,6 @@ __esmMin((() => {
 			super(..._args);
 			this.addons = addons;
 			this.channel = channel;
-			this.wsDisconnected = false;
 		}
 		getElements(type) {
 			return this.addons.getElements(type);
@@ -1451,16 +1482,19 @@ __esmMin((() => {
 		}
 		handleAPI(api) {
 			this.addons.loadAddons(api);
-			this.channel.on(CHANNEL_WS_DISCONNECT, () => {
-				this.wsDisconnected = true;
+			this.channel.once(CHANNEL_WS_DISCONNECT, ({ wasOpen } = {}) => {
 				api.addNotification({
 					id: WS_DISCONNECTED_NOTIFICATION_ID,
 					content: {
 						headline: "Connection lost",
-						subHeadline: "Please restart your Storybook server and reload the page"
+						subHeadline: wasOpen ? "This page reloads when your Storybook server is running again" : "Please restart your Storybook server and reload the page"
 					},
 					icon: /* @__PURE__ */ _storybook_global_react_default.createElement(FailedIcon, { color: color.negative }),
 					link: void 0
+				});
+				if (wasOpen) watchForServerRestart({
+					url: window.location.href,
+					onReconnect: () => window.location.reload()
 				});
 			});
 		}
