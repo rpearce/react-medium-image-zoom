@@ -1,12 +1,13 @@
 {
-  "v": 0,
+  "v": 1,
   "docs": {
     "introduction--docs": {
       "id": "introduction--docs",
       "name": "Docs",
-      "path": "./stories/Introduction.mdx",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
       "title": "Introduction",
-      "content": "import { Meta } from '@storybook/addon-docs/blocks'\nimport './base.css'\n\n<Meta title=\"Introduction\" />\n\n# Introduction\n\nThis site showcases different usages of\n[`react-medium-image-zoom`](https://github.com/rpearce/react-medium-image-zoom),\nthe original medium.com-inspired image zooming library for React.\n\nUse the links in the sidebar to try out different features that the library\nsupports.\n\nFor more info, please consult the [`react-medium-image-zoom`\nREADME](https://github.com/rpearce/react-medium-image-zoom#readme).\n",
       "summary": "# Introduction This site showcases different usages of [`react-medium-image-zoom`](https:/..."
     }
   }

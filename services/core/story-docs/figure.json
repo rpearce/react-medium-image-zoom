@@ -1,0 +1,21 @@
+{
+  "components": {
+    "figure": {
+      "id": "figure",
+      "name": "Zoom",
+      "path": "./stories/Figure.stories.tsx",
+      "import": "import { Zoom } from 'react-medium-image-zoom';",
+      "stories": {
+        "figure--figure": {
+          "id": "figure--figure",
+          "name": "Figure",
+          "snippet": "const Figure = props => (\n  <main aria-label=\"Story\">\n    <h1>{'Zoom an <img /> in a <figure> element'}</h1>\n    <div className=\"mw-600\">\n      <figure>\n        <Zoom {...props}>\n          <img alt={imgHobbiton.alt} src={imgHobbiton.src} width=\"500\" />\n        </Zoom>\n        <figcaption>\n          <a href=\"https://www.newzealand.com/in/plan/business/hobbiton-movie-set-tours/\">\n            Hobbiton\n          </a>\n        </figcaption>\n      </figure>\n    </div>\n  </main>\n);",
+          "template": [
+            "const Figure = props => (\n  <main aria-label=\"Story\">\n    <h1>{'Zoom an <img /> in a <figure> element'}</h1>\n    <div className=\"mw-600\">\n      <figure>\n        <Zoom {...props}>\n          <img alt={imgHobbiton.alt} src={imgHobbiton.src} width=\"500\" />\n        </Zoom>\n        <figcaption>\n          <a href=\"https://www.newzealand.com/in/plan/business/hobbiton-movie-set-tours/\">\n            Hobbiton\n          </a>\n        </figcaption>\n      </figure>\n    </div>\n  </main>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

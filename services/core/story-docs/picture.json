@@ -1,0 +1,21 @@
+{
+  "components": {
+    "picture": {
+      "id": "picture",
+      "name": "Zoom",
+      "path": "./stories/Picture.stories.tsx",
+      "import": "import { Zoom } from 'react-medium-image-zoom';",
+      "stories": {
+        "picture--picture": {
+          "id": "picture--picture",
+          "name": "Picture",
+          "snippet": "const Picture = props => (\n  <main aria-label=\"Story\">\n    <h1>{'Zoom an <img /> in a <picture> element with a <source />'}</h1>\n    <div className=\"mw-600\">\n      <p>\n        Hint: reduce the window&apos;s width to see a portrait picture, instead.\n      </p>\n      <Zoom {...props}>\n        <picture>\n          <source media=\"(max-width: 800px)\" srcSet={imgTeAraiPoint.src} />\n          <img alt={imgNzBeach.alt} src={imgNzBeach.src} width=\"500\" />\n        </picture>\n      </Zoom>\n    </div>\n  </main>\n);",
+          "template": [
+            "const Picture = props => (\n  <main aria-label=\"Story\">\n    <h1>{'Zoom an <img /> in a <picture> element with a <source />'}</h1>\n    <div className=\"mw-600\">\n      <p>\n        Hint: reduce the window&apos;s width to see a portrait picture, instead.\n      </p>\n      <Zoom {...props}>\n        <picture>\n          <source media=\"(max-width: 800px)\" srcSet={imgTeAraiPoint.src} />\n          <img alt={imgNzBeach.alt} src={imgNzBeach.src} width=\"500\" />\n        </picture>\n      </Zoom>\n    </div>\n  </main>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

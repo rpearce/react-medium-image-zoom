@@ -1,0 +1,487 @@
+{
+  "components": {
+    "galleries": {
+      "id": "galleries",
+      "path": "./stories/Galleries.stories.tsx",
+      "name": "Zoom",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Uncontrolled",
+        "exportName": "default",
+        "filePath": "src/index.ts",
+        "props": {
+          "a11yNameButtonUnzoom": {
+            "name": "a11yNameButtonUnzoom",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "a11yNameButtonZoom": {
+            "name": "a11yNameButtonZoom",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "canSwipeToUnzoom": {
+            "name": "canSwipeToUnzoom",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "classDialog": {
+            "name": "classDialog",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "IconUnzoom": {
+            "name": "IconUnzoom",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "IconZoom": {
+            "name": "IconZoom",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "onZoomChange": {
+            "name": "onZoomChange",
+            "required": false,
+            "type": {
+              "name": "(value: boolean, data: { event: Event | SyntheticEvent<Element, Event>; }) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "swipeToUnzoomThreshold": {
+            "name": "swipeToUnzoomThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "wrapElement": {
+            "name": "wrapElement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "ZoomContent": {
+            "name": "ZoomContent",
+            "required": false,
+            "type": {
+              "name": "(data: { buttonUnzoom: ReactElement<HTMLButtonElement, string | JSXElementConstructor<any>>; img: ReactElement<unknown, string | JSXElementConstructor<...>> | null; isZoomImgLoaded: boolean; modalState: ModalState; onUnzoom: ...; }) => ReactElement<...>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "zoomImg": {
+            "name": "zoomImg",
+            "required": false,
+            "type": {
+              "name": "ImgHTMLAttributes<HTMLImageElement>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          },
+          "zoomMargin": {
+            "name": "zoomMargin",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ControlledProps",
+              "fileName": "src/controlled.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ControlledProps",
+                "fileName": "src/controlled.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "a11yNameButtonUnzoom": {
+          "name": "a11yNameButtonUnzoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "a11yNameButtonZoom": {
+          "name": "a11yNameButtonZoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "canSwipeToUnzoom": {
+          "name": "canSwipeToUnzoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "classDialog": {
+          "name": "classDialog",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "IconUnzoom": {
+          "name": "IconUnzoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "IconZoom": {
+          "name": "IconZoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onZoomChange": {
+          "name": "onZoomChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: boolean, data: { event: Event | SyntheticEvent<Element, Event>; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: boolean, data: { event: Event | SyntheticEvent<Element, Event>; }) => void"
+            }
+          }
+        },
+        "swipeToUnzoomThreshold": {
+          "name": "swipeToUnzoomThreshold",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "wrapElement": {
+          "name": "wrapElement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"span\""
+            }
+          }
+        },
+        "ZoomContent": {
+          "name": "ZoomContent",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(data: { buttonUnzoom: ReactElement<HTMLButtonElement, string | JSXElementConstructor<any>>; img: ReactElement<unknown, string | JSXElementConstructor<...>> | null; isZoomImgLoaded: boolean; modalState: ModalState; onUnzoom: ...; }) => ReactElement<...>"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: { buttonUnzoom: ReactElement<HTMLButtonElement, string | JSXElementConstructor<any>>; img: ReactElement<unknown, string | JSXElementConstructor<...>> | null; isZoomImgLoaded: boolean; modalState: ModalState; onUnzoom: ...; }) => ReactElement<...>"
+            }
+          }
+        },
+        "zoomImg": {
+          "name": "zoomImg",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImgHTMLAttributes<HTMLImageElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ImgHTMLAttributes<HTMLImageElement>"
+            }
+          }
+        },
+        "zoomMargin": {
+          "name": "zoomMargin",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

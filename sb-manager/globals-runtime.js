@@ -468,7 +468,7 @@ var init_stories$1 = __esmMin((() => {
 			}))) return true;
 			return indexEntries.filter((item) => "parent" in item && item.parent === entry.id).some((child) => filterFunctions.every((fn) => fn({
 				...child,
-				statuses
+				statuses: allStatuses[child.id] ?? {}
 			})));
 		});
 		const { sidebar = {} } = provider.getConfig();
@@ -1505,7 +1505,7 @@ function keys(o) {
 }
 function shouldSkipShortcut(event) {
 	const target = event.target;
-	if (/input|textarea/i.test(target.tagName) || target.getAttribute("contenteditable") !== null) return true;
+	if (/input|textarea|select/i.test(target.tagName) || target.getAttribute("contenteditable") !== null) return true;
 	if (target.closest("dialog[open]")) return true;
 	return false;
 }
@@ -2928,7 +2928,7 @@ var init_url = __esmMin((() => {
 //#region src/manager-api/version.ts
 var version;
 var init_version = __esmMin((() => {
-	version = "11.0.5";
+	version = "11.0.7";
 }));
 //#endregion
 //#region src/manager-api/modules/versions.ts

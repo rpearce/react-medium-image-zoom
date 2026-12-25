@@ -1,0 +1,37 @@
+{
+  "components": {
+    "css-transform": {
+      "id": "css-transform",
+      "name": "Zoom",
+      "path": "./stories/CSSTransform.stories.tsx",
+      "import": "import { Zoom } from 'react-medium-image-zoom';",
+      "stories": {
+        "css-transform--mirror-horizontal": {
+          "id": "css-transform--mirror-horizontal",
+          "name": "Mirror Horizontal",
+          "snippet": "const MirrorHorizontal = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scaleX(-1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored horizontally, matching the\n        original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgThatWanakaTree.alt}\n          src={imgThatWanakaTree.src}\n          height=\"320\"\n          style={{ transform: 'scaleX(-1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);",
+          "template": [
+            "const MirrorHorizontal = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scaleX(-1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored horizontally, matching the\n        original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgThatWanakaTree.alt}\n          src={imgThatWanakaTree.src}\n          height=\"320\"\n          style={{ transform: 'scaleX(-1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);"
+          ]
+        },
+        "css-transform--mirror-vertical": {
+          "id": "css-transform--mirror-vertical",
+          "name": "Mirror Vertical",
+          "snippet": "const MirrorVertical = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scaleY(-1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored vertically, matching the\n        original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgTeAraiPoint.alt}\n          src={imgTeAraiPoint.src}\n          height=\"320\"\n          style={{ transform: 'scaleY(-1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);",
+          "template": [
+            "const MirrorVertical = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scaleY(-1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored vertically, matching the\n        original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgTeAraiPoint.alt}\n          src={imgTeAraiPoint.src}\n          height=\"320\"\n          style={{ transform: 'scaleY(-1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);"
+          ]
+        },
+        "css-transform--mirror-both": {
+          "id": "css-transform--mirror-both",
+          "name": "Mirror Both",
+          "snippet": "const MirrorBoth = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scale(-1, -1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored both horizontally and\n        vertically, matching the original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgThatWanakaTree.alt}\n          src={imgThatWanakaTree.src}\n          height=\"320\"\n          style={{ transform: 'scale(-1, -1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);",
+          "template": [
+            "const MirrorBoth = props => (\n  <main aria-label=\"Story\">\n    <h1>\n      Mirrored image with <code>transform: scale(-1, -1)</code>\n    </h1>\n    <div className=\"mw-600\">\n      <p>\n        The zoomed image should appear mirrored both horizontally and\n        vertically, matching the original.\n      </p>\n      <Zoom {...props}>\n        <img\n          alt={imgThatWanakaTree.alt}\n          src={imgThatWanakaTree.src}\n          height=\"320\"\n          style={{ transform: 'scale(-1, -1)' }}\n          decoding=\"async\"\n          loading=\"lazy\"\n        />\n      </Zoom>\n    </div>\n  </main>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

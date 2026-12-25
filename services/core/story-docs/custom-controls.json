@@ -1,0 +1,21 @@
+{
+  "components": {
+    "custom-controls": {
+      "id": "custom-controls",
+      "name": "Zoom",
+      "path": "./stories/CustomControls.stories.tsx",
+      "import": "import { Controlled as Zoom } from 'react-medium-image-zoom';",
+      "stories": {
+        "custom-controls--j-and-k-zoom-unzoom": {
+          "id": "custom-controls--j-and-k-zoom-unzoom",
+          "name": "J And K Zoom Unzoom",
+          "snippet": "const JAndKZoomUnzoom = props => {\n  const [isZoomed, setIsZoomed] = React.useState(false)\n\n  const handleKeyDown = React.useCallback((e: KeyboardEvent) => {\n    if (e.key === 'j') {\n      setIsZoomed(true)\n    } else if (e.key === 'k') {\n      setIsZoomed(false)\n    }\n  }, [])\n\n  React.useEffect(() => {\n    document.addEventListener('keydown', handleKeyDown)\n\n    return () => {\n      document.removeEventListener('keydown', handleKeyDown)\n    }\n  }, [handleKeyDown])\n\n  return (\n    <main aria-label=\"Story\">\n      <h1>Custom zoom and unzoom controls</h1>\n      <div className=\"jk mw-600\">\n        <p>\n          Click into this window, then use &quot;j&quot; to zoom and\n          &quot;k&quot; to unzoom\n        </p>\n        <Zoom\n          {...props}\n          isZoomed={isZoomed}\n          onZoomChange={undefined /* do nothing */}\n        >\n          <img\n            alt={imgThatWanakaTree.alt}\n            src={imgThatWanakaTree.src}\n            width=\"500\"\n          />\n        </Zoom>\n      </div>\n    </main>\n  )\n};",
+          "template": [
+            "const JAndKZoomUnzoom = props => {\n  const [isZoomed, setIsZoomed] = React.useState(false)\n\n  const handleKeyDown = React.useCallback((e: KeyboardEvent) => {\n    if (e.key === 'j') {\n      setIsZoomed(true)\n    } else if (e.key === 'k') {\n      setIsZoomed(false)\n    }\n  }, [])\n\n  React.useEffect(() => {\n    document.addEventListener('keydown', handleKeyDown)\n\n    return () => {\n      document.removeEventListener('keydown', handleKeyDown)\n    }\n  }, [handleKeyDown])\n\n  return (\n    <main aria-label=\"Story\">\n      <h1>Custom zoom and unzoom controls</h1>\n      <div className=\"jk mw-600\">\n        <p>\n          Click into this window, then use &quot;j&quot; to zoom and\n          &quot;k&quot; to unzoom\n        </p>\n        <Zoom\n          {...props}\n          isZoomed={isZoomed}\n          onZoomChange={undefined /* do nothing */}\n        >\n          <img\n            alt={imgThatWanakaTree.alt}\n            src={imgThatWanakaTree.src}\n            width=\"500\"\n          />\n        </Zoom>\n      </div>\n    </main>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
